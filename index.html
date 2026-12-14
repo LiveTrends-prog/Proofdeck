@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="PROOFDECK helps you turn your skills into proof.">
+  <title>PROOFDECK — Turn your skills into proof</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="PROOFDECK home">
+        <span class="brand-mark">P<span>.</span></span>
+        <span class="brand-name">PROOFDECK</span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">◫</span> Dashboard</button>
+        <button class="nav-link" data-page="challenges"><span class="nav-icon">◎</span> Challenges</button>
+        <button class="nav-link" data-page="projects"><span class="nav-icon">▤</span> My projects <span class="nav-count" id="navProjectCount">0</span></button>
+        <button class="nav-link" data-page="portfolio"><span class="nav-icon">↗</span> Portfolio</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <div class="tip-icon">✦</div>
+          <strong>Your skills deserve proof.</strong>
+          <p>Build projects that make your abilities visible.</p>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar" id="avatarInitials">Y</div>
+          <div><strong id="sidebarName">Your workspace</strong><small>Personal account</small></div>
+          <span class="profile-dots">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="currentSection">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="local-indicator"><i></i> Saved locally</span>
+          <button class="top-avatar" id="topAvatar" title="Edit profile">Y</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR PROGRESS, AT A GLANCE</p><h1>Build your proof<span>.</span></h1><p class="muted">Every project is another reason to believe in your skills.</p></div>
+          <button class="btn btn-primary" data-action="new-project">＋ New project</button>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total projects</span><span class="stat-symbol blue">▤</span></div><strong id="statProjects">0</strong><small>Projects in your workspace</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Skills explored</span><span class="stat-symbol purple">✳</span></div><strong id="statSkills">0</strong><small>Distinct skill areas</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Evidence added</span><span class="stat-symbol green">↗</span></div><strong id="statEvidence">0</strong><small>Links and uploaded files</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel projects-panel">
+            <div class="panel-heading"><div><h2>Recent projects</h2><p>Your latest proof of work.</p></div><button class="text-button" data-page="projects">View all <span>→</span></button></div>
+            <div id="recentProjects" class="project-list"></div>
+          </section>
+          <section class="panel next-panel">
+            <div class="panel-heading"><div><h2>Start with a challenge</h2><p>Turn practice into something tangible.</p></div></div>
+            <div class="featured-challenge">
+              <div class="challenge-tag">DESIGN · BEGINNER</div>
+              <h3>Give a local business a visual refresh</h3>
+              <p>Create a simple visual identity concept for a small business. Document the brief, your decisions and the final result.</p>
+              <button class="btn btn-secondary full-width" data-action="open-featured">Explore challenge <span>→</span></button>
+            </div>
+            <div class="quick-note"><span>✦</span><p><strong>Small steps count.</strong><br>One finished project is more useful than ten unfinished ideas.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-challenges">
+        <div class="page-heading"><div><p class="eyebrow">PRACTICE WITH PURPOSE</p><h1>Challenges<span>.</span></h1><p class="muted">Choose a brief, create something, and document what you learned.</p></div></div>
+        <div class="filter-row"><div class="search-wrap"><span>⌕</span><input id="challengeSearch" type="search" placeholder="Search challenges..."></div><select id="challengeCategory" aria-label="Filter by category"><option value="All">All categories</option><option>Design</option><option>Development</option><option>Writing</option><option>Data</option></select></div>
+        <div class="challenge-grid" id="challengeGrid"></div>
+      </section>
+
+      <section class="page" id="page-projects">
+        <div class="page-heading heading-with-action"><div><p class="eyebrow">YOUR BODY OF WORK</p><h1>My projects<span>.</span></h1><p class="muted">A record of what you can do.</p></div><button class="btn btn-primary" data-action="new-project">＋ New project</button></div>
+        <div class="filter-row"><div class="search-wrap"><span>⌕</span><input id="projectSearch" type="search" placeholder="Search your projects..."></div><select id="projectFilter" aria-label="Filter projects"><option value="All">All statuses</option><option>In progress</option><option>Completed</option></select></div>
+        <div id="allProjects" class="project-card-grid"></div>
+      </section>
+
+
+      <section class="page" id="page-project-detail">
+        <div class="detail-back-row"><button class="text-button" id="backToProjects">← Back to projects</button></div>
+        <div id="projectDetailContent"></div>
+      </section>
+      <section class="page" id="page-portfolio">
+        <div class="page-heading"><p class="eyebrow">MAKE YOUR WORK VISIBLE</p><h1>Your portfolio<span>.</span></h1><p class="muted">A clean overview of the work you've documented in PROOFDECK.</p></div>
+        <div class="portfolio-header panel"><div class="portfolio-avatar" id="portfolioInitial">Y</div><div class="portfolio-intro"><h2 id="portfolioName">Your name</h2><p id="portfolioBio">Add a short introduction to tell people what you do.</p><button class="text-button" id="editProfile">Edit profile →</button></div><div class="portfolio-total"><strong id="portfolioTotal">0</strong><span>Projects showcased</span></div></div>
+        <div class="panel-heading portfolio-work-heading"><div><h2>Selected work</h2><p>Projects you've added to your workspace.</p></div><div class="portfolio-actions"><button class="btn btn-secondary" id="copyPortfolio">Copy portfolio summary</button><button class="btn btn-primary" id="exportPublicPortfolio">Export public portfolio ↗</button></div></div>
+        <div class="project-card-grid" id="portfolioProjects"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">DOCUMENT YOUR WORK</p><h2 id="modalTitle">Create a project</h2></div><button class="icon-button" data-close="projectModal" aria-label="Close">×</button></div>
+      <form id="projectForm">
+        <input type="hidden" id="projectId">
+        <label>Project title<input id="projectTitle" required maxlength="70" placeholder="e.g. Brand identity for a coffee shop"></label>
+        <div class="form-row"><label>Skill area<select id="projectSkill" required><option value="">Choose a skill</option><option>Graphic design</option><option>Web development</option><option>UI/UX design</option><option>Writing</option><option>Data analysis</option><option>Game development</option><option>Other</option></select></label><label>Status<select id="projectStatus"><option>In progress</option><option>Completed</option></select></label></div>
+        <label>What was the goal?<textarea id="projectGoal" rows="2" maxlength="240" placeholder="Describe the problem or brief you worked on..."></textarea></label>
+        <label>What did you do?<textarea id="projectProcess" rows="3" maxlength="500" placeholder="Explain your approach, tools and decisions..."></textarea></label>
+        <label>Tools and technologies <span class="optional">OPTIONAL</span><input id="projectTools" maxlength="160" placeholder="e.g. VS Code, Figma, Python"></label>
+        <label>Evidence link <span class="optional">OPTIONAL</span><input id="projectLink" type="url" placeholder="https://..."></label>
+        <label>Upload a project image <span class="optional">OPTIONAL · MAX 2 MB</span><input id="projectImage" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div id="imagePreview" class="image-preview hidden"></div>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="projectModal">Cancel</button><button type="submit" class="btn btn-primary">Save project</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="profileModal" aria-hidden="true">
+    <div class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <div class="modal-heading"><div><p class="eyebrow">YOUR PUBLIC INTRODUCTION</p><h2 id="profileTitle">Profile details</h2></div><button class="icon-button" data-close="profileModal" aria-label="Close">×</button></div>
+      <form id="profileForm">
+        <label>Your name<input id="profileName" maxlength="50" placeholder="Your name"></label>
+        <label>Short introduction<textarea id="profileBioInput" rows="3" maxlength="180" placeholder="I'm a designer focused on..."></textarea></label>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary" data-close="profileModal">Cancel</button><button type="submit" class="btn btn-primary">Save profile</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
